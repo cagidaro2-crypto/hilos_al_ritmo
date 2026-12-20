@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+/* noche:clase aplica un estilo solo en el tema Noche estrellada. */
+@custom-variant noche (&:where([data-tema='noche'] *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-titulo: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Escala de marca. Las pantallas usan los colores por función de abajo. */
+    --color-lila-300: #cdbbe6;
+    --color-lila-700: #614088;
+    --color-lila-950: #241735;
+
+    /* Tema Amanecer. Cada nombre dice para qué sirve el color, no cuál es. */
+    --color-tinta: #2c1a45;
+    --color-texto: #3b3049;
+    --color-suave: #5c4f6d;
+    --color-enlace: #653a9c;
+    --color-icono: #8a5fc0;
+    --color-panel: rgb(255 255 255 / 0.94);
+    --color-ventana: #fffdfe;
+    --color-campo: #ffffff;
+    --color-cabecera: rgb(237 228 248 / 0.82);
+    --color-realce: #f1e6fa;
+    --color-realce-suave: #faf4fc;
+    --color-borde: #e3cfea;
+    --color-linea: #f0e3f2;
+    --color-borde-fuerte: #cfb3e0;
+    --color-borde-campo: #937ea6;
+    --color-acento: #7a4bb5;
+    --color-boton: #6b3fa6;
+    --color-boton-fuerte: #56308a;
+    --color-barra: #8654c2;
+    --color-menu-activo: #6b3fa6;
+    --color-menu-activo-texto: #ffffff;
+    --color-exito: #0b5f45;
+    --color-exito-fondo: #dcf5ea;
+    --color-exito-borde: #9bd9c0;
+    --color-aviso: #754000;
+    --color-aviso-fondo: #fff0cf;
+    --color-aviso-borde: #efcb85;
+    --color-error: #a91b2b;
+    --color-error-fondo: #fdeaea;
+    --color-error-borde: #f1b0b3;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --cielo: url('../images/amanecer.svg');
+        --cielo-base: #f5e3f3;
+        --barra-fondo: linear-gradient(#e6e2f9, #f8e1ea 45%, #fde6e2 70%, #f6dce8);
+        --barra-pulgar: #a67fd0;
+        --barra-pulgar-fuerte: #7a4bb5;
+    }
+
+    /* Tema Noche estrellada: los mismos nombres con otros valores. */
+    [data-tema='noche'] {
+        color-scheme: dark;
+        --cielo: url('../images/noche.svg');
+        --cielo-base: #0b0c36;
+        --barra-fondo: linear-gradient(#050824, #0d0c3a 45%, #2b1963 70%, #4a2a86);
+        --barra-pulgar: #6f51b8;
+        --barra-pulgar-fuerte: #a87ff0;
+        --color-tinta: #f8f4ff;
+        --color-texto: #ddd6ee;
+        --color-suave: #c6bde0;
+        --color-enlace: #cbabff;
+        --color-icono: #a987e8;
+        --color-panel: rgb(20 17 48 / 0.95);
+        --color-ventana: #17143a;
+        --color-campo: #0c0b28;
+        --color-cabecera: rgb(7 9 40 / 0.82);
+        --color-realce: #2b2358;
+        --color-realce-suave: #1c1842;
+        --color-borde: #3d326f;
+        --color-linea: #2a2450;
+        --color-borde-fuerte: #574a94;
+        --color-borde-campo: #7364b3;
+        --color-acento: #a87ff0;
+        --color-boton: #5b34a8;
+        --color-boton-fuerte: #7045c4;
+        --color-barra: #a47be8;
+        --color-menu-activo: #d9bdff;
+        --color-menu-activo-texto: #1b1038;
+        --color-exito: #7cebb5;
+        --color-exito-fondo: #0f3a34;
+        --color-exito-borde: #1f6a58;
+        --color-aviso: #ffcf7a;
+        --color-aviso-fondo: #3d2a14;
+        --color-aviso-borde: #7a5524;
+        --color-error: #ff9ba1;
+        --color-error-fondo: #3b1430;
+        --color-error-borde: #7d2a48;
+    }
+
+    /* Barra de desplazamiento: la de la página sigue el degradado del cielo; las internas son transparentes. */
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    aside::-webkit-scrollbar-track {
+        margin-block: 10px;
+    }
+
+    html::-webkit-scrollbar-track {
+        background: var(--barra-fondo);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background: var(--barra-pulgar) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--barra-pulgar-fuerte);
+    }
+
+    /* Firefox no admite lo anterior y usa su propia propiedad. */
+    @supports not selector(::-webkit-scrollbar) {
+        * {
+            scrollbar-color: var(--barra-pulgar) transparent;
+            scrollbar-width: thin;
+        }
+
+        html {
+            scrollbar-color: var(--barra-pulgar) var(--cielo-base);
+        }
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-acento);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* El cielo queda quieto detrás de la página mientras el contenido se desplaza. */
+    .cielo {
+        background-color: var(--cielo-base);
+    }
+
+    .cielo::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: var(--cielo) right bottom / cover no-repeat;
+    }
+
+    /* Los filtros de cada lista van sobre un panel, para leerse bien encima del cielo. */
+    main > form[method='GET'] {
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radius-xl);
+        background-color: var(--color-panel);
+        padding: 1rem;
+    }
+}
