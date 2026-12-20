@@ -77,6 +77,17 @@ Usan una base en memoria y no tocan tus datos.
 php artisan test
 ```
 
+## Publicar en Wasmer
+
+`app.yaml` pide una base MySQL y un disco permanente para las fotos. En el panel de Wasmer solo hay que agregar la variable `APP_KEY`, que se obtiene con `php artisan key:generate --show`.
+
+Las tablas y el administrador se crean desde tu computador. Copia los datos de la base de Wasmer en un archivo `.env.production` (`DB_CONNECTION=mysql`, `DB_SSL=true`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME` y `DB_PASSWORD`) y ejecuta:
+
+```powershell
+php artisan migrate --seed --env=production
+php artisan admin:crear correo@ejemplo.com --env=production
+```
+
 ## Pendiente
 
 - Recuperar la contraseña por correo: falta configurar un servicio de correo en `.env`.

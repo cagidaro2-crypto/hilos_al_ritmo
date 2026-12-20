@@ -17,6 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['cuenta.activa' => CuentaActiva::class]);
         $middleware->web(append: [RespuestaFlotante::class]);
         $middleware->redirectUsersTo(fn () => route('inicio'));
+
+        // Detrás de un servicio como Wasmer, HTTPS termina antes de llegar a la aplicación.
+        if (env('DETRAS_DE_PROXY', false)) {
+            $middleware->trustProxies(at: '*');
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

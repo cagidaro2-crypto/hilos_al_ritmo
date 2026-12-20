@@ -1,0 +1,32 @@
+# Publicación en Wasmer. Las claves secretas (APP_KEY) van en el panel de Wasmer, nunca aquí.
+kind: wasmer.io/App.v0
+package: .
+
+locality:
+  regions:
+    - fr-roub1
+
+capabilities:
+  database:
+    engine: mysql
+
+# Fotos de materiales y diseños. Si se cambia el nombre de este disco, Wasmer borra las fotos.
+volumes:
+  - name: fotos
+    mount: /app/public/storage
+
+env:
+  APP_NAME: Hilo al Ritmo
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_LOCALE: es
+  APP_FALLBACK_LOCALE: es
+  APP_CONFIG_CACHE: /tmp/config-hilo.php
+  DB_CONNECTION: mysql
+  DB_SSL: "true"
+  DETRAS_DE_PROXY: "true"
+  RUTA_FOTOS: /app/public/storage
+  SESSION_DRIVER: database
+  SESSION_SECURE_COOKIE: "true"
+  CACHE_STORE: database
+  LOG_CHANNEL: stderr
